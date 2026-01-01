@@ -5,11 +5,11 @@
 #include "ecs/query/query.h"
 
 void geptil_world_init(Geptil_Context *ctx) {
-    const ComponentIndex components[] = {COMP_POSITION, COMP_EXAMPLE};
+    const ComponentIndex components[] = {COMP_POSITION, COMP_ROTATION};
     Geptil_ComponentMask component_mask = geptil_build_component_mask(components, sizeof(components) / sizeof(components[0]));
     u32 archetype_id1 = geptil_archetype_init(ctx, component_mask);
 
-    const ComponentIndex comp1[] = {COMP_POSITION, COMP_ROTATION, COMP_EXAMPLE};
+    const ComponentIndex comp1[] = {COMP_POSITION};
     Geptil_ComponentMask component_mask1 = geptil_build_component_mask(comp1, sizeof(comp1) / sizeof(comp1[0]));
     u32 archetype_id = geptil_archetype_init(ctx, component_mask1);
 

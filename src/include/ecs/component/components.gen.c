@@ -6,7 +6,8 @@ void geptil_components_storage_init(Geptil_Arena *arena, Geptil_Archetype *arch,
 {
     arch->positions = (component_mask.mask[0] & (1ULL << (COMP_POSITION % 64))) ? (Geptil_Position *)geptil_arena_alloc(arena, sizeof(Geptil_Position) * capacity) : NULL;
     arch->rotations = (component_mask.mask[0] & (1ULL << (COMP_ROTATION % 64))) ? (Geptil_Rotation *)geptil_arena_alloc(arena, sizeof(Geptil_Rotation) * capacity) : NULL;
-    arch->examples = (component_mask.mask[0] & (1ULL << (COMP_EXAMPLE % 64))) ? (Geptil_Example *)geptil_arena_alloc(arena, sizeof(Geptil_Example) * capacity) : NULL;
+    arch->cameras = (component_mask.mask[0] & (1ULL << (COMP_CAMERA % 64))) ? (Geptil_Camera *)geptil_arena_alloc(arena, sizeof(Geptil_Camera) * capacity) : NULL;
+    arch->inputstates = (component_mask.mask[0] & (1ULL << (COMP_INPUTSTATE % 64))) ? (Geptil_InputState *)geptil_arena_alloc(arena, sizeof(Geptil_InputState) * capacity) : NULL;
 }
 
 void geptil_archetype_grow_capacity(Geptil_Arena *arena, Geptil_Archetype *arch)
@@ -34,12 +35,20 @@ void geptil_archetype_grow_capacity(Geptil_Arena *arena, Geptil_Archetype *arch)
             sizeof(Geptil_Rotation) * arch->entity_capacity * 2
         );
     }
-    if (arch->examples) {
-        arch->examples = (Geptil_Example *)geptil_arena_realloc(
+    if (arch->cameras) {
+        arch->cameras = (Geptil_Camera *)geptil_arena_realloc(
             arena,
-            arch->examples,
-            sizeof(Geptil_Example) * arch->entity_capacity,
-            sizeof(Geptil_Example) * arch->entity_capacity * 2
+            arch->cameras,
+            sizeof(Geptil_Camera) * arch->entity_capacity,
+            sizeof(Geptil_Camera) * arch->entity_capacity * 2
+        );
+    }
+    if (arch->inputstates) {
+        arch->inputstates = (Geptil_InputState *)geptil_arena_realloc(
+            arena,
+            arch->inputstates,
+            sizeof(Geptil_InputState) * arch->entity_capacity,
+            sizeof(Geptil_InputState) * arch->entity_capacity * 2
         );
     }
     arch->entity_capacity *= 2;

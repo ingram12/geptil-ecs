@@ -28,6 +28,9 @@ def generate_header(data):
     out.append(f"#define COMPONENT_COUNT {len(data['components'])}\n")
     out.append(f"#define COMPONENT_MASK_COUNT {(len(data['components']) + 63) // 64}\n\n")
 
+    out.append(f"#define INPUT_MAX_KEYS 256\n")
+    out.append(f"#define INPUT_MAX_MOUSE 8\n\n")
+
     out.append("typedef struct Geptil_ComponentMask {\n")
     out.append("    uint64_t mask[COMPONENT_MASK_COUNT];\n")
     out.append("} Geptil_ComponentMask;\n\n")

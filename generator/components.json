@@ -18,9 +18,32 @@
       ]
     },
     {
-      "name": "Example",
+      "name": "Camera",
       "fields": [
-        { "name": "value", "type": "f64" }
+        { "name": "fov_y", "type": "f32" },
+        { "name": "near", "type": "f32" },
+        { "name": "far", "type": "f32" },
+        { "name": "aspect", "type": "f32" },
+        { "name": "projection", "type": "u8" }
+      ]
+    },
+    {
+      "name": "InputState",
+      "fields": [
+        { "name": "key_down[INPUT_MAX_KEYS]", "type": "u8" },
+        { "name": "key_pressed[INPUT_MAX_KEYS]", "type": "u8" },
+        { "name": "key_released[INPUT_MAX_KEYS]", "type": "u8" },
+
+        { "name": "mouse_down[INPUT_MAX_MOUSE]", "type": "u8" },
+        { "name": "mouse_pressed[INPUT_MAX_MOUSE]", "type": "u8" },
+        { "name": "mouse_released[INPUT_MAX_MOUSE]", "type": "u8" },
+
+        { "name": "mouse_dx", "type": "f32" },
+        { "name": "mouse_dy", "type": "f32" },
+        { "name": "mouse_wheel", "type": "f32" },
+
+        { "name": "has_focus", "type": "u8" },
+        { "name": "mouse_captured", "type": "u8" }
       ]
     }
   ]
