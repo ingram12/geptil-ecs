@@ -8,7 +8,7 @@
 #define COMPONENT_COUNT 4
 #define COMPONENT_MASK_COUNT 1
 
-#define INPUT_MAX_KEYS 256
+#define INPUT_MAX_KEYS 512
 #define INPUT_MAX_MOUSE 8
 
 typedef struct Geptil_ComponentMask {

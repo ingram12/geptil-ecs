@@ -52,7 +52,7 @@ void input_state_init(Geptil_Context *ctx) {
 
     Geptil_InputState *input_state = &archetype->inputstates[entity->archetype_entity_index];
     input_state->has_focus = 1;
-    input_state->mouse_captured = 0;
+    input_state->mouse_captured = 1;
     input_state->mouse_dx = 0.0f;
     input_state->mouse_dy = 0.0f;
     input_state->mouse_wheel = 0.0f;

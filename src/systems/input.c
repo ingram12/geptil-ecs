@@ -26,26 +26,42 @@ void geptil_system_input(Geptil_Context *ctx)
     static f64 last_x, last_y;
     static u8 first = 1;
 
-    f64 x, y;
-    glfwGetCursorPos(window, &x, &y);
+    if (!input_state->mouse_captured) {
+        first = 1;
+        input_state->mouse_dx = 0.0f;
+        input_state->mouse_dy = 0.0f;
+    } else {
+        f64 x, y;
+        glfwGetCursorPos(window, &x, &y);
 
-    if (first) {
+        if (first) {
+            last_x = x;
+            last_y = y;
+            first = 0;
+        }
+
+        input_state->mouse_dx = (f32)(x - last_x);
+        input_state->mouse_dy = (f32)(y - last_y);
+
         last_x = x;
         last_y = y;
-        first = 0;
     }
 
-    input_state->mouse_dx = (f32)(x - last_x);
-    input_state->mouse_dy = (f32)(y - last_y);
+    // --- Capture / release mouse ---
+    if (input_state->mouse_pressed[GLFW_MOUSE_BUTTON_LEFT]) {
+        input_state->mouse_captured = 1;
+    }
 
-    last_x = x;
-    last_y = y;
+    if (input_state->key_pressed[GLFW_KEY_ESCAPE]) {
+        input_state->mouse_captured = 0;
+    }
 
-    // Cursor mode
     glfwSetInputMode(
         window,
         GLFW_CURSOR,
-        input_state->mouse_captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL
+        input_state->mouse_captured
+            ? GLFW_CURSOR_DISABLED
+            : GLFW_CURSOR_NORMAL
     );
 }
 
