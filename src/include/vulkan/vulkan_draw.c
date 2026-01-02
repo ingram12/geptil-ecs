@@ -113,18 +113,10 @@ void draw_frame(Geptil_VulkanContext* ctx) {
 }
 
 void updateCameraUBO(Geptil_VulkanContext* ctx, CameraUBO* ubo) {
-    void* data;
-    vkMapMemory(
-        ctx->device,
-        ctx->cameraUniformBuffersMemory[ctx->currentFrame],
-        0,
-        sizeof(CameraUBO),
-        0,
-        &data
+    memcpy(
+        ctx->cameraUniformBuffersMapped[ctx->currentFrame],
+        ubo,
+        sizeof(CameraUBO)
     );
-
-    memcpy(data, ubo, sizeof(CameraUBO));
-
-    vkUnmapMemory(ctx->device, ctx->cameraUniformBuffersMemory[ctx->currentFrame]);
 }
 

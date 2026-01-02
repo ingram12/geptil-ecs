@@ -178,5 +178,14 @@ void createCameraUniformBuffers(Geptil_VulkanContext* ctx) {
             &ctx->cameraUniformBuffers[i],
             &ctx->cameraUniformBuffersMemory[i]
         );
+
+        vkMapMemory(
+            ctx->device,
+            ctx->cameraUniformBuffersMemory[i],
+            0,
+            bufferSize,
+            0,
+            &ctx->cameraUniformBuffersMapped[i]
+        );
     }
 }
