@@ -3,6 +3,7 @@
 #include <vulkan/vulkan.h>
 #include <GLFW/glfw3.h>
 #include "../core_types.h"
+#include "../../../external/cglm/include/cglm/cglm.h"
 
 typedef struct {
     u32 graphicsFamily;
@@ -12,6 +13,10 @@ typedef struct Vertex {
     float pos[3];
     float color[3];
 } Vertex;
+
+typedef struct CameraUBO {
+    mat4 view_proj;
+} CameraUBO;
 
 typedef struct {
     u32 width;
@@ -53,4 +58,12 @@ typedef struct {
     VkDeviceMemory vertexBufferMemory;
     VkBuffer indexBuffer;
     VkDeviceMemory indexBufferMemory;
+
+    VkBuffer*       cameraUniformBuffers;
+    VkDeviceMemory* cameraUniformBuffersMemory;
+    void**          cameraUniformBuffersMapped;
+    VkDescriptorSet* cameraDescriptorSets;
+    VkDescriptorSetLayout cameraDescriptorSetLayout;
+
+    VkDescriptorPool descriptorPool;
 } Geptil_VulkanContext;

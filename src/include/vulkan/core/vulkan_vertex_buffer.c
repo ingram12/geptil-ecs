@@ -160,3 +160,23 @@ void createIndexBuffer(Geptil_VulkanContext* ctx) {
     vkDestroyBuffer(ctx->device, stagingBuffer, NULL);
     vkFreeMemory(ctx->device, stagingBufferMemory, NULL);
 }
+
+void createCameraUniformBuffers(Geptil_VulkanContext* ctx) {
+    VkDeviceSize bufferSize = sizeof(CameraUBO);
+    u32 count = ctx->maxFramesInFlight;
+
+    ctx->cameraUniformBuffers = malloc(sizeof(VkBuffer) * count);
+    ctx->cameraUniformBuffersMemory = malloc(sizeof(VkDeviceMemory) * count);
+    ctx->cameraUniformBuffersMapped = malloc(sizeof(void*) * count);
+
+    for (u32 i = 0; i < count; i++) {
+        createBuffer(
+            ctx,
+            bufferSize,
+            VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
+            VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
+            &ctx->cameraUniformBuffers[i],
+            &ctx->cameraUniformBuffersMemory[i]
+        );
+    }
+}

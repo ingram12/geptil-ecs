@@ -2,6 +2,7 @@
 #include "vulkan_context.h"
 #include "core/vulkan_swapchain.h"
 #include "../logger/logger.h"
+#include <string.h>
 
 void draw_frame(Geptil_VulkanContext* ctx) {
     // Wait for the previous frame to finish
@@ -51,6 +52,17 @@ void draw_frame(Geptil_VulkanContext* ctx) {
     vkCmdBindPipeline(ctx->commandBuffers[ctx->currentFrame], VK_PIPELINE_BIND_POINT_GRAPHICS, ctx->graphicsPipeline);
     //vkCmdDraw(ctx->commandBuffers[ctx->currentFrame], 3, 1, 0, 0); // Draw a triangle
 
+    vkCmdBindDescriptorSets(
+        ctx->commandBuffers[ctx->currentFrame],
+        VK_PIPELINE_BIND_POINT_GRAPHICS,
+        ctx->pipelineLayout,
+        0, // set = 0
+        1,
+        &ctx->cameraDescriptorSets[ctx->currentFrame],
+        0,
+        NULL
+    );
+
     vkCmdBindVertexBuffers(ctx->commandBuffers[ctx->currentFrame], 0, 1, vertexBuffers, offsets);
     vkCmdBindIndexBuffer(ctx->commandBuffers[ctx->currentFrame], ctx->indexBuffer, 0, VK_INDEX_TYPE_UINT32);
     vkCmdDrawIndexed(ctx->commandBuffers[ctx->currentFrame], ctx->indices_size, 3, 0, 0, 0);
@@ -99,3 +111,20 @@ void draw_frame(Geptil_VulkanContext* ctx) {
 
     ctx->currentFrame = (ctx->currentFrame + 1) % ctx->maxFramesInFlight;
 }
+
+void updateCameraUBO(Geptil_VulkanContext* ctx, CameraUBO* ubo) {
+    void* data;
+    vkMapMemory(
+        ctx->device,
+        ctx->cameraUniformBuffersMemory[ctx->currentFrame],
+        0,
+        sizeof(CameraUBO),
+        0,
+        &data
+    );
+
+    memcpy(data, ubo, sizeof(CameraUBO));
+
+    vkUnmapMemory(ctx->device, ctx->cameraUniformBuffersMemory[ctx->currentFrame]);
+}
+

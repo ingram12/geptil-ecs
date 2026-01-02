@@ -11,6 +11,8 @@
 #include "core/vulkan_command_buffer.h"
 #include "core/vulkan_sync.h"
 #include "core/vulkan_vertex_buffer.h"
+#include "core/vulkan_descriptor_pool.h"
+#include "core/vulkan_descriptor_set.h"
 #include "../window/window.h"
 #include <stdint.h>
 
@@ -111,6 +113,18 @@ VkResult init_vulkan(
         cleanup_vulkan(ctx);
         return result;
     }
+
+    createCameraUniformBuffers(ctx);
+
+    result = createDescriptorPool(ctx);
+    if (result != VK_SUCCESS) {
+        LOG_ERROR("Failed to create descriptor pool: %d", result);
+        cleanup_vulkan(ctx);
+        return result;
+    }
+
+    createCameraDescriptorSets(ctx);
+    updateCameraDescriptorSets(ctx);
 
     LOG_INFO("=== Vulkan Context State After Initialization ===");
     LOG_INFO("Basic Info:");

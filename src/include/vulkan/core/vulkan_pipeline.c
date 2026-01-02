@@ -20,9 +20,36 @@ static VkShaderModule create_shader_module(Geptil_VulkanContext* ctx, const u32*
 }
 
 VkResult create_pipeline(Geptil_VulkanContext* ctx) {
+
+    VkDescriptorSetLayoutBinding cameraBinding = {
+        .binding = 0,
+        .descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
+        .descriptorCount = 1,
+        .stageFlags = VK_SHADER_STAGE_VERTEX_BIT,
+        .pImmutableSamplers = NULL
+    };
+
+    VkDescriptorSetLayoutCreateInfo layoutInfo = {
+        .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
+        .bindingCount = 1,
+        .pBindings = &cameraBinding
+    };
+
+    vkCreateDescriptorSetLayout(
+        ctx->device,
+        &layoutInfo,
+        NULL,
+        &ctx->cameraDescriptorSetLayout
+    );
+
+    VkDescriptorSetLayout setLayouts[] = {
+        ctx->cameraDescriptorSetLayout
+    };
+
     VkPipelineLayoutCreateInfo pipelineLayoutInfo = {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
-        .setLayoutCount = 0,
+        .setLayoutCount = 1,
+        .pSetLayouts = setLayouts,
         .pushConstantRangeCount = 0
     };
 
