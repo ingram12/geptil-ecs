@@ -39,11 +39,58 @@ void destroy_swapchain(Geptil_VulkanContext* ctx) {
     LOG_INFO("Swapchain destroyed");
 }
 
+void destroyCameraResources(Geptil_VulkanContext* ctx) {
+    if (!ctx) return;
+
+    if (ctx->cameraUniformBuffersMapped) {
+        // Unmap memory для всех буферов
+        for (u32 i = 0; i < ctx->maxFramesInFlight; i++) {
+            if (ctx->cameraUniformBuffersMemory[i]) {
+                vkUnmapMemory(ctx->device, ctx->cameraUniformBuffersMemory[i]);
+            }
+        }
+        free(ctx->cameraUniformBuffersMapped);
+        ctx->cameraUniformBuffersMapped = NULL;
+    }
+
+    if (ctx->cameraUniformBuffers) {
+        for (u32 i = 0; i < ctx->maxFramesInFlight; i++) {
+            if (ctx->cameraUniformBuffers[i]) {
+                vkDestroyBuffer(ctx->device, ctx->cameraUniformBuffers[i], NULL);
+            }
+        }
+        free(ctx->cameraUniformBuffers);
+        ctx->cameraUniformBuffers = NULL;
+    }
+
+    if (ctx->cameraUniformBuffersMemory) {
+        for (u32 i = 0; i < ctx->maxFramesInFlight; i++) {
+            if (ctx->cameraUniformBuffersMemory[i]) {
+                vkFreeMemory(ctx->device, ctx->cameraUniformBuffersMemory[i], NULL);
+            }
+        }
+        free(ctx->cameraUniformBuffersMemory);
+        ctx->cameraUniformBuffersMemory = NULL;
+    }
+
+    if (ctx->cameraDescriptorSets) {
+        free(ctx->cameraDescriptorSets);
+        ctx->cameraDescriptorSets = NULL;
+    }
+
+    if (ctx->cameraDescriptorSetLayout) {
+        vkDestroyDescriptorSetLayout(ctx->device, ctx->cameraDescriptorSetLayout, NULL);
+        ctx->cameraDescriptorSetLayout = VK_NULL_HANDLE;
+    }
+}
+
+
 void cleanup_vulkan(Geptil_VulkanContext* ctx) {
     vkDeviceWaitIdle(ctx->device);
 
     cleanup_sync_objects(ctx);
     destroy_swapchain(ctx);
+    destroyCameraResources(ctx);
 
     if (ctx->graphicsPipeline) {
         vkDestroyPipeline(ctx->device, ctx->graphicsPipeline, NULL);
