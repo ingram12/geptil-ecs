@@ -1,7 +1,5 @@
 #include "camera.h"
 #include "../include/logger/logger.h"
-#define CGLM_DEFINE
-#include "../../external/cglm/include/cglm/cglm.h"
 
 #define CAMERA_MOVE_SPEED  5.0f
 #define CAMERA_MOUSE_SENS  0.0025f
