@@ -41,6 +41,9 @@ typedef struct Geptil_Camera {
     f32 far;
     f32 aspect;
     u8 projection;
+    f32 velocity[3];
+    f32 smoothed_dx;
+    f32 smoothed_dy;
 } Geptil_Camera;
 
 typedef struct Geptil_InputState {

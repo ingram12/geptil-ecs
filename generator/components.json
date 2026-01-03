@@ -24,7 +24,10 @@
         { "name": "near", "type": "f32" },
         { "name": "far", "type": "f32" },
         { "name": "aspect", "type": "f32" },
-        { "name": "projection", "type": "u8" }
+        { "name": "projection", "type": "u8" },
+        { "name": "velocity[3]", "type": "f32" },
+        { "name": "smoothed_dx", "type": "f32" },
+        { "name": "smoothed_dy", "type": "f32" }
       ]
     },
     {
