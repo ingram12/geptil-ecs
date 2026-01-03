@@ -111,12 +111,3 @@ void geptil_draw_frame(Geptil_VulkanContext* ctx) {
 
     ctx->currentFrame = (ctx->currentFrame + 1) % ctx->maxFramesInFlight;
 }
-
-void geptil_update_camera_ubo(Geptil_VulkanContext* ctx, CameraUBO* ubo) {
-    memcpy(
-        ctx->cameraUniformBuffersMapped[ctx->currentFrame],
-        ubo,
-        sizeof(CameraUBO)
-    );
-}
-
