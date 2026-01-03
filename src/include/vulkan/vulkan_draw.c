@@ -4,7 +4,7 @@
 #include "../logger/logger.h"
 #include <string.h>
 
-void draw_frame(Geptil_VulkanContext* ctx) {
+void geptil_draw_frame(Geptil_VulkanContext* ctx) {
     // Wait for the previous frame to finish
     vkWaitForFences(ctx->device, 1, &ctx->inFlightFences[ctx->currentFrame], VK_TRUE, UINT64_MAX);
     vkResetFences(ctx->device, 1, &ctx->inFlightFences[ctx->currentFrame]);
@@ -112,7 +112,7 @@ void draw_frame(Geptil_VulkanContext* ctx) {
     ctx->currentFrame = (ctx->currentFrame + 1) % ctx->maxFramesInFlight;
 }
 
-void updateCameraUBO(Geptil_VulkanContext* ctx, CameraUBO* ubo) {
+void geptil_update_camera_ubo(Geptil_VulkanContext* ctx, CameraUBO* ubo) {
     memcpy(
         ctx->cameraUniformBuffersMapped[ctx->currentFrame],
         ubo,
