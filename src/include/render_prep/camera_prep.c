@@ -1,7 +1,6 @@
 #include "../ecs/component/components.gen.h"
-#include "../context.h"
-#include "../vulkan/vulkan_context.h"
 #include "../vulkan/vulkan_upload.h"
+#include "render_prep.h"
 
 static void camera_build_view(const Geptil_Position* pos, const Geptil_Rotation* rot, mat4 out_view);
 static void camera_build_projection(const Geptil_Camera* cam, mat4 out_proj);
