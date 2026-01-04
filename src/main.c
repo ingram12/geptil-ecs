@@ -24,7 +24,6 @@ int main(int argc, char **argv) {
         geptil_ecs_tick(&ctx);
 
         geptil_render_prep(&ctx);
-
         geptil_draw_frame(vk_ctx);
     }
 
