@@ -1,0 +1,51 @@
+{
+  "vertex_types": [
+    {
+      "type": "vertex_solid_vertex",
+      "attributes": [
+        { "name": "position", "format": "Vec3", "location": 0 },
+        { "name": "color",    "format": "Vec3", "location": 1 }
+      ]
+    }
+  ],
+  "material_types": [
+    {
+      "type": "material_solid_vertex",
+      "vertex_type": "vertex_solid_vertex",
+      "pipeline": "pipeline_solid_vertex",
+      "textures": [],
+      "push_constants": [],
+      "opaque": true
+    }
+  ],
+  "render_objects": [
+    {
+        "lods": [
+            {
+                "level": 0,
+                "mesh_file": "meshes/red_cube.glb",
+                "meshes" : [
+                    {
+                        "mesh_name": "Cube",
+                        "material_type": "material_solid_vertex"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+      "lods": [
+          {
+              "level": 0,
+              "mesh_file": "meshes/green_cube.glb",
+              "meshes" : [
+                  {
+                      "mesh_name": "Cube",
+                      "material_type": "material_solid_vertex"
+                  }
+              ]
+          }
+      ]
+    }
+  ]
+}

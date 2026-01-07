@@ -48,6 +48,12 @@
         { "name": "has_focus", "type": "u8" },
         { "name": "mouse_captured", "type": "u8" }
       ]
+    },
+    {
+      "name": "RenderObject",
+      "fields": [
+        { "name": "render_object_id", "type": "u32" }
+      ]
     }
   ]
 }

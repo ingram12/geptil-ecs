@@ -3,7 +3,7 @@
 #include "include/logger/logger.h"
 #include "include/state_init.h"
 #include "include/vulkan/vulkan_draw.h"
-#include "include/ecs_tick.h"
+#include "include/ecs/ecs_tick.h"
 #include "include/time/time.h"
 #include "include/vulkan/vulkan_context.h"
 #include "include/render_prep/render_prep.h"
