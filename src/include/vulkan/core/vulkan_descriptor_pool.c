@@ -3,16 +3,22 @@
 #include "vulkan/vulkan_core.h"
 
 VkResult createDescriptorPool(Geptil_VulkanContext* ctx) {
-    VkDescriptorPoolSize poolSize = {
-        .type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
-        .descriptorCount = ctx->maxFramesInFlight
+    VkDescriptorPoolSize poolSizes[2] = {
+        {
+            .type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
+            .descriptorCount = ctx->maxFramesInFlight
+        },
+        {
+            .type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+            .descriptorCount = 10
+        }
     };
 
     VkDescriptorPoolCreateInfo poolInfo = {
         .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,
-        .poolSizeCount = 1,
-        .pPoolSizes = &poolSize,
-        .maxSets = ctx->maxFramesInFlight
+        .poolSizeCount = 2,
+        .pPoolSizes = poolSizes,
+        .maxSets = ctx->maxFramesInFlight + 10
     };
 
     if (vkCreateDescriptorPool(

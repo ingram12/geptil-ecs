@@ -19,12 +19,12 @@ typedef enum TextureLoadStatus {
 } TextureLoadStatus;
 
 typedef struct TextureTypeInfo {
-    TextureType type;          // TEXTURE_ALBEDO, TEXTURE_NORMAL, ...
-    VkFormat vk_format;        // формат пикселей / блок сжатия
+    TextureType type;            // TEXTURE_ALBEDO, TEXTURE_NORMAL, ...
+    VkFormat vk_format;          // формат пикселей / блок сжатия
     VkColorSpaceKHR color_space; // sRGB или linear (для swapchain или текстур)
-    u16 channels;         // количество каналов, можно для логики
-    bool has_alpha;            // нужен ли alpha
-    u32 allowed_sizes[8]; // массив допустимых размеров
+    u16 channels;                // количество каналов, можно для логики
+    bool has_alpha;              // нужен ли alpha
+    u32 allowed_sizes[8];        // массив допустимых размеров
     u32 allowed_size_count;
 } TextureTypeInfo;
 
@@ -37,13 +37,12 @@ static const TextureTypeInfo texture_type_infos[TEXTURE_COUNT] = {
 };
 
 typedef struct Texture {
-    const char* file_resource_name;   // путь к файлу
-    TextureType type;            // тип текстуры
-    TextureLoadStatus status;    // загружена ли
+    const char* file_resource_name; // путь к файлу
+    TextureType type;               // тип текстуры
+    TextureLoadStatus status;       // загружена ли
     u16 width;
     u16 height;
-
-    u32 gpu_index;          // индекс в массиве GPU текстур (для bind)
+    u32 gpu_index;                  // индекс в массиве GPU текстур (для bind)
 } Texture;
 
 typedef enum MaterialPipelineType {

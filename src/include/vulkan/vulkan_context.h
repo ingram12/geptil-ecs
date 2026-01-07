@@ -18,6 +18,21 @@ typedef struct CameraUBO {
     mat4 view_proj;
 } CameraUBO;
 
+typedef struct TextureArray {
+    u32 count;
+    u32 width;
+    u32 height;
+    VkFormat format;
+
+    VkImage image;
+    VkDeviceMemory memory;
+    VkImageView image_view;
+    VkSampler sampler;
+
+    VkDescriptorSetLayout descriptor_set_layout;
+    VkDescriptorSet descriptor_set;
+} TextureArray;
+
 typedef struct {
     u32 width;
     u32 height;
@@ -66,4 +81,19 @@ typedef struct {
     VkDescriptorSetLayout cameraDescriptorSetLayout;
 
     VkDescriptorPool descriptorPool;
+
+
+    TextureArray albedo128Array;
+    TextureArray albedo512Array;
+    TextureArray albedo1024Array;
+    TextureArray albedo2048Array;
+
+    TextureArray normal128Array;
+    TextureArray normal512Array;
+
+    TextureArray metallic128Array;
+    TextureArray metallic512Array;
+
+    TextureArray roughness128Array;
+    TextureArray roughness512Array;
 } Geptil_VulkanContext;
