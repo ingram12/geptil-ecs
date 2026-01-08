@@ -2,8 +2,6 @@
 
 #include "../../../external/tinycthread/source/tinycthread.h"
 #include "../core_types.h"
-#include <stdatomic.h>
-#include <stdbool.h>
 
 typedef struct {
     thrd_t thread;            // Дескриптор потока
@@ -16,6 +14,4 @@ typedef struct {
     u32 queue_count;
     u32 head;
     u32 tail;
-} ResourceLoader;
-
-bool resource_loader_init(ResourceLoader* loader);
+} Geptil_ResourceLoader;

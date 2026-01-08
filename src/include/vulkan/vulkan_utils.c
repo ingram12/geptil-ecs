@@ -1,7 +1,7 @@
 #include "vulkan_utils.h"
 #include "../logger/logger.h"
 
-// -----------------------------------------------------------------------------
+
 // Memory
 u32 findMemoryType(VkPhysicalDevice physicalDevice, u32 typeFilter, VkMemoryPropertyFlags properties) {
     VkPhysicalDeviceMemoryProperties memProperties;
@@ -16,7 +16,6 @@ u32 findMemoryType(VkPhysicalDevice physicalDevice, u32 typeFilter, VkMemoryProp
     LOG_FATAL("failed to find suitable memory type!\n");
 }
 
-// -----------------------------------------------------------------------------
 // Buffers
 VkResult createBuffer(
     Geptil_VulkanContext* ctx,
@@ -53,7 +52,6 @@ VkResult createBuffer(
     return VK_SUCCESS;
 }
 
-// -----------------------------------------------------------------------------
 // Images
 VkResult createImage(
     Geptil_VulkanContext* ctx,
@@ -102,7 +100,6 @@ VkResult createImage(
     return VK_SUCCESS;
 }
 
-// -----------------------------------------------------------------------------
 // Image view
 VkImageView createImageView(
     VkDevice device,
@@ -129,7 +126,6 @@ VkImageView createImageView(
     return imageView;
 }
 
-// -----------------------------------------------------------------------------
 // Command helpers
 VkCommandBuffer beginSingleTimeCommands(Geptil_VulkanContext* ctx) {
     VkCommandBufferAllocateInfo allocInfo = {0};
@@ -163,7 +159,6 @@ void endSingleTimeCommands(Geptil_VulkanContext* ctx, VkCommandBuffer commandBuf
     vkFreeCommandBuffers(ctx->device, ctx->commandPool, 1, &commandBuffer);
 }
 
-// -----------------------------------------------------------------------------
 // Transitions
 void transitionImageLayout(
     Geptil_VulkanContext* ctx,
@@ -218,7 +213,6 @@ void transitionImageLayout(
     endSingleTimeCommands(ctx, cmd);
 }
 
-// -----------------------------------------------------------------------------
 // Copy buffer to image
 void copyBufferToImage(
     Geptil_VulkanContext* ctx,

@@ -1,8 +1,11 @@
+#include <stdio.h>
 #include "resource_loader.h"
 #include "../logger/logger.h"
+#include "../context.h"
 
 int resource_worker_func(void* arg) {
-    ResourceLoader* loader = (ResourceLoader*)arg;
+    Geptil_Context* ctx = (Geptil_Context*)arg;
+    Geptil_ResourceLoader* loader = &ctx->resource_loader;
 
     while (!atomic_load(&loader->shutdown)) {
         uint32_t tex_id = 0;
@@ -37,7 +40,9 @@ int resource_worker_func(void* arg) {
     return 0;
 }
 
-bool resource_loader_init(ResourceLoader* loader) {
+bool resource_loader_init(Geptil_Context* ctx) {
+    Geptil_ResourceLoader* loader = &ctx->resource_loader;
+
     loader->shutdown = false;
     loader->queue_count = 0;
     loader->head = 0;
@@ -46,14 +51,14 @@ bool resource_loader_init(ResourceLoader* loader) {
     if (mtx_init(&loader->mutex, mtx_plain) != thrd_success) return false;
     if (cnd_init(&loader->cond_var) != thrd_success) return false;
 
-    if (thrd_create(&loader->thread, resource_worker_func, loader) != thrd_success) {
+    if (thrd_create(&loader->thread, resource_worker_func, ctx) != thrd_success) {
         return false;
     }
 
     return true;
 }
 
-bool resource_loader_push(ResourceLoader* loader, uint32_t tex_id) {
+bool resource_loader_push(Geptil_ResourceLoader* loader, uint32_t tex_id) {
     mtx_lock(&loader->mutex);
 
     // Если очередь переполнена, просто выходим.
@@ -74,7 +79,7 @@ bool resource_loader_push(ResourceLoader* loader, uint32_t tex_id) {
     return true;
 }
 
-void resource_loader_shutdown(ResourceLoader* loader) {
+void resource_loader_shutdown(Geptil_ResourceLoader* loader) {
     // 1. Устанавливаем флаг завершения
     atomic_store(&loader->shutdown, true);
 

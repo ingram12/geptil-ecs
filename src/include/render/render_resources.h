@@ -4,13 +4,46 @@
 #include <vulkan/vulkan.h>
 
 typedef enum TextureType {
-    TEXTURE_ALBEDO = 0,
-    TEXTURE_NORMAL,
-    TEXTURE_METALLIC,
-    TEXTURE_ROUGHNESS,
-    TEXTURE_AMBIENT_OCCLUSION,
+    TEXTURE_ALBEDO_128 = 0,
+    TEXTURE_ALBEDO_512,
+    TEXTURE_ALBEDO_1024,
+    TEXTURE_ALBEDO_2048,
+    TEXTURE_NORMAL_128,
+    TEXTURE_NORMAL_512,
+    TEXTURE_NORMAL_1024,
+    TEXTURE_METALLIC_128,
+    TEXTURE_METALLIC_512,
+    TEXTURE_ROUGHNESS_128,
+    TEXTURE_ROUGHNESS_512,
+    TEXTURE_AMBIENT_OCCLUSION_128,
+    TEXTURE_AMBIENT_OCCLUSION_512,
     TEXTURE_COUNT
 } TextureType;
+
+typedef struct TextureTypeInfo {
+    TextureType type;
+    VkFormat vk_format;          // формат пикселей / блок сжатия
+    VkColorSpaceKHR color_space; // sRGB или linear (для swapchain или текстур)
+    u16 channels;                // количество каналов, можно для логики
+    bool has_alpha;              // нужен ли alpha
+    u32 size;                    // размер текстуры (ширина и высота в пикселях, квадратная)
+} TextureTypeInfo;
+
+static const TextureTypeInfo texture_type_infos[TEXTURE_COUNT] = {
+    { TEXTURE_ALBEDO_128,        VK_FORMAT_BC7_SRGB_BLOCK,    VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 3,  false,  128 },
+    { TEXTURE_ALBEDO_512,        VK_FORMAT_BC7_SRGB_BLOCK,    VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 3,  false,  512 },
+    { TEXTURE_ALBEDO_1024,       VK_FORMAT_BC7_SRGB_BLOCK,    VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 3,  false,  1024 },
+    { TEXTURE_ALBEDO_2048,       VK_FORMAT_BC7_SRGB_BLOCK,    VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 3,  false,  2048 },
+    { TEXTURE_NORMAL_128,        VK_FORMAT_BC5_UNORM_BLOCK,   VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 2,  false, 128 },
+    { TEXTURE_NORMAL_512,        VK_FORMAT_BC5_UNORM_BLOCK,   VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 2,  false, 512 },
+    { TEXTURE_NORMAL_1024,       VK_FORMAT_BC5_UNORM_BLOCK,   VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 2,  false, 1024 },
+    { TEXTURE_METALLIC_128,      VK_FORMAT_BC4_UNORM_BLOCK,          VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1,  false, 128 },
+    { TEXTURE_METALLIC_512,      VK_FORMAT_BC4_UNORM_BLOCK,          VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1,  false, 512 },
+    { TEXTURE_ROUGHNESS_128,     VK_FORMAT_BC4_UNORM_BLOCK,          VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1,  false, 128 },
+    { TEXTURE_ROUGHNESS_512,     VK_FORMAT_BC4_UNORM_BLOCK,          VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1,  false, 512 },
+    { TEXTURE_AMBIENT_OCCLUSION_128, VK_FORMAT_BC4_UNORM_BLOCK,          VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1,  false, 128 },
+    { TEXTURE_AMBIENT_OCCLUSION_512, VK_FORMAT_BC4_UNORM_BLOCK,      VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1,  false, 512 }
+};
 
 typedef enum TextureLoadStatus {
     TEXTURE_NOT_LOADED = 0,
@@ -18,30 +51,13 @@ typedef enum TextureLoadStatus {
     TEXTURE_LOADED
 } TextureLoadStatus;
 
-typedef struct TextureTypeInfo {
-    TextureType type;            // TEXTURE_ALBEDO, TEXTURE_NORMAL, ...
-    VkFormat vk_format;          // формат пикселей / блок сжатия
-    VkColorSpaceKHR color_space; // sRGB или linear (для swapchain или текстур)
-    u16 channels;                // количество каналов, можно для логики
-    bool has_alpha;              // нужен ли alpha
-    u32 allowed_sizes[8];        // массив допустимых размеров
-    u32 allowed_size_count;
-} TextureTypeInfo;
-
-static const TextureTypeInfo texture_type_infos[TEXTURE_COUNT] = {
-    { TEXTURE_ALBEDO, VK_FORMAT_BC7_SRGB_BLOCK, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 3, false, {128,512,1024,2048}, 4 },
-    { TEXTURE_NORMAL, VK_FORMAT_BC5_UNORM_BLOCK, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 2, false, {128,512,1024}, 3 },
-    { TEXTURE_METALLIC, VK_FORMAT_BC4_UNORM_BLOCK, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1, false, {128,512}, 2 },
-    { TEXTURE_ROUGHNESS, VK_FORMAT_BC4_UNORM_BLOCK, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1, false, {128,512}, 2 },
-    { TEXTURE_AMBIENT_OCCLUSION, VK_FORMAT_BC4_UNORM_BLOCK, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, 1, false, {128,512}, 2 }
-};
-
 typedef struct Texture {
     const char* file_resource_name;   // путь к файлу
     TextureType type;                 // тип текстуры
     u16 width;                        // ширина в пикселях (всегда степень 2, и квадратная равна высоте)
     u32 gpu_index;                    // индекс в массиве GPU текстур (для bind)
     _Atomic TextureLoadStatus status; // загружена ли в GPU
+    _Atomic u64 last_frame_used;      // кадр, в котором текстура в последний раз использовалась
 } Texture;
 
 typedef enum MaterialPipelineType {
@@ -82,7 +98,8 @@ typedef struct Mesh {
     u32 vertex_count;
     u32 first_index;
     u32 index_count;
-    MeshLoadStatus status;     // загружен ли в GPU
+    _Atomic MeshLoadStatus status;     // загружен ли в GPU
+    _Atomic u64 last_frame_used;       // кадр, в котором меш в последний раз использовалася
 } Mesh;
 
 // Один LOD уровня
@@ -99,6 +116,7 @@ typedef struct RenderObject {
     u32* lod_indexes;         // массив индексов LOD
 } RenderObject;
 
+// Основные ресурсы рендера (текстуры, материалы, меши, LODы, RenderObjectы)
 typedef struct RenderResources {
     // Массив текстур
     Texture* textures;

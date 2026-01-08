@@ -3,10 +3,13 @@
 #include <vulkan/vulkan.h>
 #include <GLFW/glfw3.h>
 #include "../core_types.h"
+#include <stdio.h>
 #include "../../../external/cglm/include/cglm/cglm.h"
 
 typedef struct {
     u32 graphicsFamily;
+    u32 transferFamily;
+    bool hasTransfer;
 } QueueFamilyIndices;
 
 typedef struct Vertex {
@@ -96,4 +99,20 @@ typedef struct {
 
     TextureArray roughness128Array;
     TextureArray roughness512Array;
+
+    TextureArray ao128Array;
+    TextureArray ao512Array;
+
+    // --- Ресурсы для Resource Loader ---
+    u32 transferQueueFamily;        // Индекс семейства очереди трансфера
+    VkQueue transferQueue;          // Сама очередь (может совпадать с графической, если нет выделенной)
+    
+    // Staging Buffer (один большой на весь лоадер)
+    VkBuffer stagingBuffer;
+    VkDeviceMemory stagingBufferMemory;
+    void* stagingBufferMapped;      // Сразу замапим его для воркера
+    u64 stagingBufferSize;          // Например, 128 или 256 МБ
+    
+    // Command Pool для воркера (ВАЖНО: Pool нельзя делить между потоками)
+    VkCommandPool loaderCommandPool;
 } Geptil_VulkanContext;
