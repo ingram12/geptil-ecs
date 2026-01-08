@@ -37,12 +37,11 @@ static const TextureTypeInfo texture_type_infos[TEXTURE_COUNT] = {
 };
 
 typedef struct Texture {
-    const char* file_resource_name; // путь к файлу
-    TextureType type;               // тип текстуры
-    TextureLoadStatus status;       // загружена ли
-    u16 width;
-    u16 height;
-    u32 gpu_index;                  // индекс в массиве GPU текстур (для bind)
+    const char* file_resource_name;   // путь к файлу
+    TextureType type;                 // тип текстуры
+    u16 width;                        // ширина в пикселях (всегда степень 2, и квадратная равна высоте)
+    u32 gpu_index;                    // индекс в массиве GPU текстур (для bind)
+    _Atomic TextureLoadStatus status; // загружена ли в GPU
 } Texture;
 
 typedef enum MaterialPipelineType {

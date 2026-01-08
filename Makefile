@@ -1,11 +1,12 @@
 CC ?= cc
 BUILD_DIR := build
 BIN := $(BUILD_DIR)/geptil-ecs
-LDFLAGS = -framework Cocoa -framework QuartzCore -L${VULKAN_SDK}/lib -lvulkan -Wl,-rpath,${VULKAN_SDK}/lib -L/opt/homebrew/Cellar/glfw/3.4/lib -lglfw -Wl,-rpath,/opt/homebrew/Cellar/glfw/3.4/lib -L/opt/homebrew/opt/freetype/lib -lfreetype
-INCLUDES = -Iinclude -I$(VULKAN_SDK)/include -I/opt/homebrew/Cellar/glfw/3.4/include
+LDFLAGS = -framework Cocoa -framework QuartzCore -L${VULKAN_SDK}/lib -lvulkan -Wl,-rpath,${VULKAN_SDK}/lib -L/opt/homebrew/Cellar/glfw/3.4/lib -lglfw -Wl,-rpath,/opt/homebrew/Cellar/glfw/3.4/lib
+INCLUDES = -Iinclude -I$(VULKAN_SDK)/include -I/opt/homebrew/Cellar/glfw/3.4/include -Iexternal/tinycthread
 
 # Find all .c files in src (including subdirectories)
-SRC := $(shell find src -name '*.c')
+SRC := $(shell find src -name '*.c') \
+       external/tinycthread/source/tinycthread.c
 
 # Transform src/.../file.c -> build/.../file.o
 OBJ := $(patsubst src/%, $(BUILD_DIR)/%, $(SRC:.c=.o))
