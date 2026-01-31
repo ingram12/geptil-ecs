@@ -17,6 +17,7 @@
 #include "core/textures/textures_array.h"
 #include "../window/window.h"
 #include <stdint.h>
+#include "../resource_loader/singl_resource_loader.h"
 
 VkResult init_vulkan(
     Geptil_VulkanContext* ctx,
@@ -29,6 +30,9 @@ VkResult init_vulkan(
 
     ctx->width = width;
     ctx->height = height;
+
+    ctx->vertexCount = 1000000;
+    ctx->indexCount = 3000000;
 
     VkResult result = initWindow(ctx, ctx->width, ctx->height);
     if (result != VK_SUCCESS) {
@@ -109,6 +113,11 @@ VkResult init_vulkan(
     createVertexBuffer(ctx);
     createIndexBuffer(ctx);
 
+    createVertexSolidBuffer(ctx);
+    createVertexTexBuffer(ctx);
+    createVertexPBRBuffer(ctx);
+    createIndexGlobalBuffer(ctx);
+
     result = create_sync_objects(ctx);
     if (result != VK_SUCCESS) {
         LOG_ERROR("Failed to create synchronization objects: %d", result);
@@ -132,6 +141,19 @@ VkResult init_vulkan(
     createTextureArray(ctx, &ctx->albedo512Array, 64, 512, VK_FORMAT_BC7_SRGB_BLOCK);
     createTextureArray(ctx, &ctx->albedo1024Array, 32, 1024, VK_FORMAT_BC7_SRGB_BLOCK);
     createTextureArray(ctx, &ctx->albedo2048Array, 16, 2048, VK_FORMAT_BC7_SRGB_BLOCK);
+
+
+    loadSolidVertices(
+        ctx,
+        "src/render_resources/meshes/vertices_solid.bin",
+        ctx->VertexSolidBuffer
+    );
+
+    loadSolidVertices(
+        ctx,
+        "src/render_resources/meshes/indices.bin",
+        ctx->indexGlobalBuffer
+    );
 
     LOG_INFO("=== Vulkan Context State After Initialization ===");
     LOG_INFO("Basic Info:");

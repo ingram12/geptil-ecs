@@ -110,3 +110,56 @@ void createCameraUniformBuffers(Geptil_VulkanContext* ctx) {
         );
     }
 }
+
+void createVertexSolidBuffer(Geptil_VulkanContext* ctx) {
+    VkDeviceSize bufferSize = sizeof(VertexSolid) * ctx->vertexCount;
+
+    createBuffer(
+        ctx,
+        bufferSize,
+        VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+        &ctx->VertexSolidBuffer,
+        &ctx->VertexSolidBufferMemory
+    );
+}
+
+void createVertexTexBuffer(Geptil_VulkanContext* ctx) {
+    VkDeviceSize bufferSize = sizeof(VertexTex) * ctx->vertexCount;
+
+    createBuffer(
+        ctx,
+        bufferSize,
+        VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+        &ctx->VertexTexBuffer,
+        &ctx->VertexTexBufferMemory
+    );
+}
+
+
+void createVertexPBRBuffer(Geptil_VulkanContext* ctx) {
+    VkDeviceSize bufferSize = sizeof(VertexPBR) * ctx->vertexCount;
+
+    createBuffer(
+        ctx,
+        bufferSize,
+        VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+        &ctx->VertexPBRBuffer,
+        &ctx->VertexPBRBufferMemory
+    );
+}
+
+void createIndexGlobalBuffer(Geptil_VulkanContext* ctx) {
+    VkDeviceSize bufferSize = sizeof(u32) * ctx->indexCount;
+
+    createBuffer(
+        ctx,
+        bufferSize,
+        VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_INDEX_BUFFER_BIT,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+        &ctx->indexGlobalBuffer,
+        &ctx->indexGlobalBufferMemory
+    );
+}

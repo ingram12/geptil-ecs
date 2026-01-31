@@ -45,12 +45,8 @@ void geptil_draw_frame(Geptil_VulkanContext* ctx) {
     renderPassInfo.clearValueCount = 1;
     renderPassInfo.pClearValues = &clearColor;
 
-    VkBuffer vertexBuffers[] = {ctx->vertexBuffer};
-    VkDeviceSize offsets[] = {0};
-
     vkCmdBeginRenderPass(ctx->commandBuffers[ctx->currentFrame], &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
     vkCmdBindPipeline(ctx->commandBuffers[ctx->currentFrame], VK_PIPELINE_BIND_POINT_GRAPHICS, ctx->graphicsPipeline);
-    //vkCmdDraw(ctx->commandBuffers[ctx->currentFrame], 3, 1, 0, 0); // Draw a triangle
 
     vkCmdBindDescriptorSets(
         ctx->commandBuffers[ctx->currentFrame],
@@ -63,9 +59,24 @@ void geptil_draw_frame(Geptil_VulkanContext* ctx) {
         NULL
     );
 
+    // VkBuffer vertexBuffers[] = {ctx->vertexBuffer};
+    VkBuffer vertexBuffers[] = {ctx->VertexSolidBuffer};
+    VkDeviceSize offsets[] = {0};
+
+    // vkCmdBindVertexBuffers(ctx->commandBuffers[ctx->currentFrame], 0, 1, vertexBuffers, offsets);
+    // vkCmdBindIndexBuffer(ctx->commandBuffers[ctx->currentFrame], ctx->indexBuffer, 0, VK_INDEX_TYPE_UINT32);
+    // vkCmdDrawIndexed(ctx->commandBuffers[ctx->currentFrame], ctx->indices_size, 1, 0, 0, 0);
+
     vkCmdBindVertexBuffers(ctx->commandBuffers[ctx->currentFrame], 0, 1, vertexBuffers, offsets);
-    vkCmdBindIndexBuffer(ctx->commandBuffers[ctx->currentFrame], ctx->indexBuffer, 0, VK_INDEX_TYPE_UINT32);
-    vkCmdDrawIndexed(ctx->commandBuffers[ctx->currentFrame], ctx->indices_size, 3, 0, 0, 0);
+    vkCmdBindIndexBuffer(ctx->commandBuffers[ctx->currentFrame], ctx->indexGlobalBuffer, 0, VK_INDEX_TYPE_UINT32);
+    vkCmdDrawIndexed(ctx->commandBuffers[ctx->currentFrame], 324, 1, 0, 0, 0);
+
+    // vkCmdBindVertexBuffers(ctx->commandBuffers[ctx->currentFrame], 0, 1, &ctx->VertexSolidBuffer, offsets);
+    // // Рисуем напрямую
+    // vkCmdDraw(ctx->commandBuffers[ctx->currentFrame], 298, 1, 0, 0);
+
+    // Вершин: 149
+    // Индексов: 324
 
     vkCmdEndRenderPass(ctx->commandBuffers[ctx->currentFrame]);
 

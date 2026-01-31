@@ -85,6 +85,6 @@ void geptil_system_camera(Geptil_Context *ctx)
     in->mouse_dx = 0.0f;
     in->mouse_dy = 0.0f;
 
-    LOG_INFO("Camera Position: (%.2f, %.2f, %.2f)", pos->x, pos->y, pos->z);
-    LOG_INFO("Camera Rotation: (x:%.3f, y:%.3f, z:%.3f, w:%.3f)", rot->x, rot->y, rot->z, rot->w);
+    //LOG_INFO("Camera Position: (%.2f, %.2f, %.2f)", pos->x, pos->y, pos->z);
+    //LOG_INFO("Camera Rotation: (x:%.3f, y:%.3f, z:%.3f, w:%.3f)", rot->x, rot->y, rot->z, rot->w);
 }

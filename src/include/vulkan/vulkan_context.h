@@ -1,10 +1,28 @@
 #pragma once
 
+#include <stdint.h>
 #include <vulkan/vulkan.h>
 #include <GLFW/glfw3.h>
 #include "../core_types.h"
 #include <stdio.h>
 #include "../../../external/cglm/include/cglm/cglm.h"
+
+typedef struct VertexSolid {
+    f32 pos[3];
+    u32 color;
+} VertexSolid;
+
+typedef struct VertexTex {
+    f32 pos[3];
+    f32 uv[2];
+} VertexTex;
+
+typedef struct VertexPBR {
+    f32 pos[3];
+    f32 normal[3];
+    f32 tangent[4];
+    f32 uv[2];
+} VertexPBR;
 
 typedef struct {
     u32 graphicsFamily;
@@ -13,8 +31,8 @@ typedef struct {
 } QueueFamilyIndices;
 
 typedef struct Vertex {
-    float pos[3];
-    float color[3];
+    f32 pos[3];
+    f32 color[3];
 } Vertex;
 
 typedef struct CameraUBO {
@@ -67,15 +85,16 @@ typedef struct {
     u32 maxFramesInFlight;
     u32 currentFrame;
 
+    // TODO: Remove these
     int vertices_size;
     Vertex* vertices;
     int indices_size;
     u32* indices;
-
     VkBuffer vertexBuffer;
     VkDeviceMemory vertexBufferMemory;
     VkBuffer indexBuffer;
     VkDeviceMemory indexBufferMemory;
+    // ---------------------------------
 
     VkBuffer*       cameraUniformBuffers;
     VkDeviceMemory* cameraUniformBuffersMemory;
@@ -115,4 +134,18 @@ typedef struct {
     
     // Command Pool для воркера (ВАЖНО: Pool нельзя делить между потоками)
     VkCommandPool loaderCommandPool;
+
+    // ------------------------------------
+    uint32_t vertexCount;
+    uint32_t indexCount;
+    VkBuffer VertexSolidBuffer;
+    VkDeviceMemory VertexSolidBufferMemory;
+    VkBuffer VertexTexBuffer;
+    VkDeviceMemory VertexTexBufferMemory;
+    VkBuffer VertexPBRBuffer;
+    VkDeviceMemory VertexPBRBufferMemory;
+    // ------------------------------------
+
+    VkBuffer indexGlobalBuffer;
+    VkDeviceMemory indexGlobalBufferMemory;
 } Geptil_VulkanContext;
