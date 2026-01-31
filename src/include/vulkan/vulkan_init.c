@@ -128,10 +128,10 @@ VkResult init_vulkan(
     createCameraDescriptorSets(ctx);
     updateCameraDescriptorSets(ctx);
 
-    createTextureArray(ctx, &ctx->albedo128Array, 128, 128, 128, VK_FORMAT_BC7_SRGB_BLOCK);
-    createTextureArray(ctx, &ctx->albedo512Array, 64, 512, 512, VK_FORMAT_BC7_SRGB_BLOCK);
-    createTextureArray(ctx, &ctx->albedo1024Array, 32, 1024, 1024, VK_FORMAT_BC7_SRGB_BLOCK);
-    createTextureArray(ctx, &ctx->albedo2048Array, 16, 2048, 2048, VK_FORMAT_BC7_SRGB_BLOCK);
+    createTextureArray(ctx, &ctx->albedo128Array, 128, 128, VK_FORMAT_BC7_SRGB_BLOCK);
+    createTextureArray(ctx, &ctx->albedo512Array, 64, 512, VK_FORMAT_BC7_SRGB_BLOCK);
+    createTextureArray(ctx, &ctx->albedo1024Array, 32, 1024, VK_FORMAT_BC7_SRGB_BLOCK);
+    createTextureArray(ctx, &ctx->albedo2048Array, 16, 2048, VK_FORMAT_BC7_SRGB_BLOCK);
 
     LOG_INFO("=== Vulkan Context State After Initialization ===");
     LOG_INFO("Basic Info:");

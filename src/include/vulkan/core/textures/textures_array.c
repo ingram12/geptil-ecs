@@ -10,15 +10,14 @@ void createTextureArray(
     Geptil_VulkanContext* ctx,
     TextureArray* out_array,
     const u32 texture_count,
-    const u32 width,
-    const u32 height,
+    const u32 size,
     const VkFormat format
 ) {
     VkDevice device = ctx->device;
 
     out_array->count  = texture_count;
-    out_array->width  = width;
-    out_array->height = height;
+    out_array->width  = size;
+    out_array->height = size;
     out_array->format = format;
 
     /*--------------------------------------------------------------------------
@@ -29,8 +28,8 @@ void createTextureArray(
         .imageType = VK_IMAGE_TYPE_2D,
         .format = format,
         .extent = {
-            .width  = width,
-            .height = height,
+            .width  = size,
+            .height = size,
             .depth  = 1
         },
         .mipLevels = 1,

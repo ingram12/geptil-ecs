@@ -1,10 +1,85 @@
 {
+  "texture_types": [
+    {
+      "type": "texture_albedo",
+      "color_space": "sRGB",
+      "channels": 3,
+      "alpha": false,
+      "compression": "BC7",
+      "gpu_format": "VK_FORMAT_BC7_SRGB_BLOCK",
+      "allowed_sizes": [128, 512, 1024, 2048]
+    },
+    {
+      "type": "texture_normal",
+      "color_space": "linear",
+      "channels": 2,
+      "alpha": false,
+      "compression": "BC5",
+      "gpu_format": "VK_FORMAT_BC5_UNORM_BLOCK",
+      "allowed_sizes": [128, 512, 1024]
+    },
+    {
+      "type": "texture_metallic",
+      "color_space": "linear",
+      "channels": 1,
+      "alpha": false,
+      "compression": "BC4",
+      "gpu_format": "VK_FORMAT_BC4_UNORM_BLOCK",
+      "allowed_sizes": [128, 512]
+    },
+    {
+      "type": "texture_roughness",
+      "color_space": "linear",
+      "channels": 1,
+      "alpha": false,
+      "compression": "BC4",
+      "gpu_format": "VK_FORMAT_BC4_UNORM_BLOCK",
+      "allowed_sizes": [128, 512]
+    },
+    {
+      "type": "texture_ambient_occlusion",
+      "color_space": "linear",
+      "channels": 1,
+      "alpha": false,
+      "compression": "BC4",
+      "gpu_format": "VK_FORMAT_BC4_UNORM_BLOCK",
+      "allowed_sizes": [128, 512]
+    }
+  ],
+  "mesh_attribute_mapping": {
+    "position": "POSITION",
+    "normal": "NORMAL",
+    "uv": "TEXCOORD_0",
+    "tangent": "TANGENT",
+    "color": "COLOR_0"
+  },
   "vertex_types": [
     {
       "type": "vertex_solid_vertex",
+      "indeces_format": "uint16",
       "attributes": [
         { "name": "position", "format": "Vec3", "location": 0 },
-        { "name": "color",    "format": "Vec3", "location": 1 }
+        { "name": "normal",   "format": "Vec3", "location": 1 },
+        { "name": "color",    "format": "Vec3", "location": 2 }
+      ]
+    },
+    {
+      "type": "vertex_textured",
+      "indeces_format": "uint16",
+      "attributes": [
+        { "name": "position", "format": "Vec3", "location": 0 },
+        { "name": "normal",   "format": "Vec3", "location": 1 },
+        { "name": "uv",       "format": "Vec2", "location": 2 }
+      ]
+    },
+    {
+      "type": "vertex_pbr",
+      "indeces_format": "uint16",
+      "attributes": [
+        { "name": "position", "format": "Vec3", "location": 0 },
+        { "name": "normal",   "format": "Vec3", "location": 1 },
+        { "name": "uv",       "format": "Vec2", "location": 2 },
+        { "name": "tangent",  "format": "Vec4", "location": 3 }
       ]
     }
   ],
@@ -16,6 +91,30 @@
       "textures": [],
       "push_constants": [],
       "opaque": true
+    },
+    {
+      "type": "material_textured",
+      "vertex_type": "vertex_textured",
+      "pipeline": "pipeline_textured",
+      "textures": [
+        { "slot": 0, "texture_type": "texture_albedo" }
+      ],
+      "push_constants": [],
+      "opaque": true
+    },
+    {
+      "type": "material_pbr_opaque",
+      "vertex_type": "vertex_pbr",
+      "pipeline": "pipeline_pbr_opaque",
+      "textures": [
+        { "slot": 0, "texture_type": "texture_albedo" },
+        { "slot": 1, "texture_type": "texture_normal" },
+        { "slot": 2, "texture_type": "texture_metallic" },
+        { "slot": 3, "texture_type": "texture_roughness" },
+        { "slot": 4, "texture_type": "texture_ambient_occlusion" }
+      ],
+      "push_constants": [],
+      "opaque": true
     }
   ],
   "render_objects": [
@@ -23,7 +122,20 @@
         "lods": [
             {
                 "level": 0,
-                "mesh_file": "meshes/red_cube.glb",
+                "mesh_file": "res/mesh.glb",
+                "meshes" : [
+                    {
+                        "mesh_name": "Cube",
+                        "material_type": "material_textured",
+                        "textures": {
+                            "texture_albedo": "res/albedo.png"
+                        }
+                    }
+                ]
+            },
+            {
+                "level": 1,
+                "mesh_file": "res/mesh.glb",
                 "meshes" : [
                     {
                         "mesh_name": "Cube",
@@ -32,20 +144,6 @@
                 ]
             }
         ]
-    },
-    {
-      "lods": [
-          {
-              "level": 0,
-              "mesh_file": "meshes/green_cube.glb",
-              "meshes" : [
-                  {
-                      "mesh_name": "Cube",
-                      "material_type": "material_solid_vertex"
-                  }
-              ]
-          }
-      ]
     }
   ]
 }
