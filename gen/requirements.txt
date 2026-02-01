@@ -1,1 +1,2 @@
-# Resource generator dependencies
+numpy
+pygltflib
