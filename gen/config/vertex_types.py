@@ -30,7 +30,8 @@ class VertexType:
     def __post_init__(self):
         assert len(self.attributes) > 0, "Must have at least one attribute"
         locations = [attr.location for attr in self.attributes]
-        assert len(locations) == len(set(locations)), "Duplicate attribute locations"
+        assert len(locations) == len(set(locations)), \
+            f"Duplicate attribute locations in {self.type}: {locations}. Each location must be unique."
 
 
 # ============================================================
