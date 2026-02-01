@@ -13,7 +13,6 @@
 #include "core/vulkan_vertex_buffer.h"
 #include "core/vulkan_descriptor_pool.h"
 #include "core/vulkan_descriptor_set.h"
-#include "../render/render_resources.h"
 #include "core/textures/textures_array.h"
 #include "../window/window.h"
 #include <stdint.h>
