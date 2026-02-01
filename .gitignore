@@ -4,6 +4,9 @@ build/
 *.spv
 .clangd
 
+# External libraries
+external/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -23,4 +26,3 @@ build/
 *.egg
 .env
 .idea/
-external/tinycthread
