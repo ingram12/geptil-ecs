@@ -3,3 +3,23 @@ build/
 .DS_Store
 *.spv
 .clangd
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+.mypy_cache/
+.tox/
+*.egg
+.env
+.idea/
