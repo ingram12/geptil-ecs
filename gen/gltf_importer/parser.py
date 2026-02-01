@@ -1,4 +1,6 @@
 import os
+import secrets
+import string
 import numpy as np
 from pygltflib import GLTF2
 
@@ -68,16 +70,20 @@ def parse_geometry(gltf: GLTF2, blob: bytes, mesh_name: str = None):
     return data
 
 
-def save_binary_data(geo_data: dict, out_dir: str = '.'):
+def save_binary_data(geo_data: dict, out_dir: str = '.', filename_map: dict | None = None):
     """Save binary vertex/index files from geometry dict.
 
-    Files produced (in `out_dir`):
-    - vertices_solid.bin
-    - vertices_textured.bin
-    - vertices_pbr.bin
-    - indices.bin (if available)
+    filename_map can override names with keys: solid, textured, pbr, indices (optional).
+    Returns a dict with absolute paths for saved files. "indices" is None when
+    index data is missing.
     """
     os.makedirs(out_dir, exist_ok=True)
+
+    filename_map = filename_map or {}
+    solid_name = filename_map.get("solid", "vertices_solid")
+    textured_name = filename_map.get("textured", "vertices_textured")
+    pbr_name = filename_map.get("pbr", "vertices_pbr")
+    indices_name = filename_map.get("indices", "indices")
 
     pos = geo_data["pos"]
     if pos is None:
@@ -111,7 +117,8 @@ def save_binary_data(geo_data: dict, out_dir: str = '.'):
     solid["pos"] = pos.astype(np.float32)
     solid["color"] = color_u32.reshape(count)
 
-    solid.tofile(os.path.join(out_dir, "vertices_solid.bin"))
+    solid_path = os.path.join(out_dir, solid_name)
+    solid.tofile(solid_path)
 
     # TEXTURED
     textured_dtype = np.dtype([
@@ -123,7 +130,8 @@ def save_binary_data(geo_data: dict, out_dir: str = '.'):
     textured["pos"] = pos.astype(np.float32)
     textured["uv"]  = uv.astype(np.float32)
 
-    textured.tofile(os.path.join(out_dir, "vertices_textured.bin"))
+    textured_path = os.path.join(out_dir, textured_name)
+    textured.tofile(textured_path)
 
     # PBR
     pbr_dtype = np.dtype([
@@ -139,11 +147,21 @@ def save_binary_data(geo_data: dict, out_dir: str = '.'):
     pbr["tangent"] = tangent.astype(np.float32)
     pbr["uv"]      = uv.astype(np.float32)
 
-    pbr.tofile(os.path.join(out_dir, "vertices_pbr.bin"))
+    pbr_path = os.path.join(out_dir, pbr_name)
+    pbr.tofile(pbr_path)
 
     # INDICES
+    indices_path = None
     if geo_data.get("indices") is not None:
-        geo_data["indices"].astype(np.uint32).tofile(os.path.join(out_dir, "indices.bin"))
+        indices_path = os.path.join(out_dir, indices_name)
+        geo_data["indices"].astype(np.uint32).tofile(indices_path)
+
+    return {
+        "solid": solid_path,
+        "textured": textured_path,
+        "pbr": pbr_path,
+        "indices": indices_path,
+    }
 
 
 def load_glb(path: str):
@@ -154,7 +172,66 @@ def load_glb(path: str):
 
 
 def parse_and_save(glb_path: str, mesh_name: str = None, out_dir: str = '.'):
+    """Parse GLB and save default binary files to out_dir.
+
+    Returns the geometry dict (not the file paths).
+    """
     gltf, blob = load_glb(glb_path)
     geometry = parse_geometry(gltf, blob, mesh_name)
     save_binary_data(geometry, out_dir)
     return geometry
+
+
+def _gen_token(length: int = 3) -> str:
+    alphabet = string.ascii_lowercase + string.digits
+    return "".join(secrets.choice(alphabet) for _ in range(length))
+
+
+def _make_final_dir(final_root: str) -> str:
+    """Create a 3-level directory path with 3-char names per level.
+
+    Ensures the final (leaf) directory contains fewer than 100 files.
+    """
+    os.makedirs(final_root, exist_ok=True)
+    while True:
+        parts = (_gen_token(), _gen_token(), _gen_token())
+        out_dir = os.path.join(final_root, *parts)
+        if not os.path.exists(out_dir):
+            os.makedirs(out_dir, exist_ok=True)
+            return out_dir
+        if os.path.isdir(out_dir):
+            try:
+                if len([n for n in os.listdir(out_dir) if os.path.isfile(os.path.join(out_dir, n))]) < 100:
+                    return out_dir
+            except OSError:
+                pass
+
+
+def parse_and_save_from_res(
+    glb_name: str,
+    res_dir: str = "./res",
+    res_final_dir: str = "./res_final",
+    mesh_name: str | None = None,
+):
+    """Parse GLB from res_dir and save into res_final_dir.
+
+    Creates a 3-level folder hierarchy (each name is 3 chars) and
+    generates 3-char filenames for outputs. Returns a dict of final
+    file paths.
+    """
+    glb_path = glb_name if os.path.isabs(glb_name) else os.path.join(res_dir, glb_name)
+    gltf, blob = load_glb(glb_path)
+    geometry = parse_geometry(gltf, blob, mesh_name)
+
+    out_dir = _make_final_dir(res_final_dir)
+
+    name_map = {
+        "solid": _gen_token(),
+        "textured": _gen_token(),
+        "pbr": _gen_token(),
+    }
+    if geometry.get("indices") is not None:
+        name_map["indices"] = _gen_token()
+
+    saved = save_binary_data(geometry, out_dir, filename_map=name_map)
+    return saved

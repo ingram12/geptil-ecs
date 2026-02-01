@@ -75,20 +75,20 @@ RENDER_OBJECT_EXAMPLE = RenderObject(
     lods=[
         LODLevel(
             level=0,
-            mesh_file="res/mesh.glb",
+            mesh_file="res/meshes/mesh.glb",
             meshes=[
                 MeshConfig(
                     mesh_name="Cube",
                     material_type="material_textured",
                     textures={
-                        "texture_albedo": "res/albedo.png",
+                        "texture_albedo": "res/textures/albedo.png",
                     },
                 ),
             ],
         ),
         LODLevel(
             level=1,
-            mesh_file="res/mesh.glb",
+            mesh_file="res/meshes/mesh.glb",
             meshes=[
                 MeshConfig(
                     mesh_name="Cube",
