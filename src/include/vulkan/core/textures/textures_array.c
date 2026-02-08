@@ -38,7 +38,7 @@ void createTextureArray(
         .tiling = VK_IMAGE_TILING_OPTIMAL,
         .usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
         .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
-        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED
+        .initialLayout = VK_IMAGE_LAYOUT_GENERAL
     };
 
     if (vkCreateImage(device, &image_info, NULL, &out_array->image) != VK_SUCCESS) {

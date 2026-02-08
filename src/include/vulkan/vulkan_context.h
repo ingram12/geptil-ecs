@@ -85,17 +85,6 @@ typedef struct {
     u32 maxFramesInFlight;
     u32 currentFrame;
 
-    // TODO: Remove these
-    int vertices_size;
-    Vertex* vertices;
-    int indices_size;
-    u32* indices;
-    VkBuffer vertexBuffer;
-    VkDeviceMemory vertexBufferMemory;
-    VkBuffer indexBuffer;
-    VkDeviceMemory indexBufferMemory;
-    // ---------------------------------
-
     VkBuffer*       cameraUniformBuffers;
     VkDeviceMemory* cameraUniformBuffersMemory;
     void**          cameraUniformBuffersMapped;

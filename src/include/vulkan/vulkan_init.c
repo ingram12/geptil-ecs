@@ -109,9 +109,6 @@ VkResult init_vulkan(
         return result;
     }
 
-    createVertexBuffer(ctx);
-    createIndexBuffer(ctx);
-
     createVertexSolidBuffer(ctx);
     createVertexTexBuffer(ctx);
     createVertexPBRBuffer(ctx);
